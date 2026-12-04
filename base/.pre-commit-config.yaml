@@ -1,0 +1,10 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace      # removes spaces at line ends
+      - id: end-of-file-fixer        # makes every file end with a newline
+      - id: check-yaml               # catches broken YAML files
+      - id: check-toml               # catches broken TOML files
+      - id: check-added-large-files  # blocks accidentally committed big files
+      - id: check-merge-conflict     # blocks leftover <<<<<<< conflict markers

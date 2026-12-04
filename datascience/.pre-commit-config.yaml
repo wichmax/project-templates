@@ -1,0 +1,38 @@
+repos:
+  # General file hygiene
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-added-large-files
+        args: [--maxkb=1000]          # blocks files over 1 MB (e.g. datasets)
+      - id: check-merge-conflict
+
+  # Python linting + formatting (also checks notebooks)
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.9.0
+    hooks:
+      - id: ruff-check
+        args: [--fix, --show-fixes]
+        types_or: [python, jupyter]   # check .py AND .ipynb files
+      - id: ruff-format
+        types_or: [python, jupyter]
+
+  # Remove outputs from Jupyter notebooks
+  - repo: https://github.com/kynan/nbstripout
+    rev: 0.8.1
+    hooks:
+      - id: nbstripout                # deletes cell outputs before commit
+
+  # Tests
+  - repo: local
+    hooks:
+      - id: unittest
+        name: run unit tests
+        entry: uv run python -m unittest
+        language: system
+        pass_filenames: false
+        always_run: true
